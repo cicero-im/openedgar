@@ -6,7 +6,7 @@ wheel==0.30.0
 
 
 # Conservative Django
-django==2.0.8 # pyup: < 2.1
+django==4.2.20 # pyup: < 2.1
 
 # Configuration
 django-environ==0.4.4
@@ -20,7 +20,7 @@ django-crispy-forms==1.7.0
 django-model-utils==3.1.1
 
 # Images
-Pillow==5.0.0
+Pillow==10.3.0
 
 # Password storage
 argon2-cffi==18.1.0
@@ -44,18 +44,18 @@ django-redis==4.8.0
 redis>=2.10.5
 
 
-celery==3.1.25 # pyup: <4.0
-requests==2.20.0
-notebook==5.7.1
-urllib3==1.23
+celery==5.3.6 # pyup: <4.0
+requests==2.32.2
+notebook==6.4.12
+urllib3==1.26.19
 
 
 
 # Your custom requirements go here
-lxml==4.1.1
+lxml==4.9.1
 boto3==1.6.4
 botocore==1.9.4
-numpy==1.14.3
+numpy==1.16.1
 pandas==0.22.0
 tika==1.16
 https://github.com/LexPredict/lexpredict-lexnlp/archive/master.zip
