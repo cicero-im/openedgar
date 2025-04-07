@@ -36,6 +36,7 @@ import requests
 from typing import Union
 
 from config.settings.base import HTTP_SEC_HOST, HTTP_FAIL_SLEEP, HTTP_SEC_INDEX_PATH, HTTP_SLEEP_DEFAULT
+from security import safe_requests
 
 # Setup logger
 logger = logging.getLogger(__name__)
@@ -241,7 +242,7 @@ def get_company(cik: Union[int, str]):
     company_url = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={0}".format(cik)
 
     # Retrieve buffer
-    remote_buffer = requests.get(company_url).content
+    remote_buffer = safe_requests.get(company_url).content
 
     # Parse buffer to HTML
     html_doc = lxml.html.fromstring(remote_buffer)
@@ -329,7 +330,7 @@ def get_cfia_table(index: str):
 
     # Get remote buffer and parse to HTML
     cfia_url = "https://www.sec.gov/divisions/corpfin/organization/cfia-{0}.htm".format(index)
-    remote_buffer = requests.get(cfia_url).content
+    remote_buffer = safe_requests.get(cfia_url).content
     html_doc = lxml.html.fromstring(remote_buffer)
 
     # Parse table into list of tuples
