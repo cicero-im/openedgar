@@ -63,7 +63,7 @@ def uudecode(buffer: Union[bytes, str]):
     out_file = io.BytesIO()
 
     while True:
-        hdr = in_file.readline()
+        hdr = in_file.readline(5_000_000)
         if not hdr.startswith(b'begin'):
             continue
         hdrfields = hdr.split(b' ', 2)
@@ -74,7 +74,7 @@ def uudecode(buffer: Union[bytes, str]):
             except ValueError:
                 pass
 
-    s = in_file.readline()
+    s = in_file.readline(5_000_000)
     while s and s.strip(b' \t\r\n\f') != b'end':
         try:
             data = binascii.a2b_uu(s)
@@ -83,7 +83,7 @@ def uudecode(buffer: Union[bytes, str]):
             nbytes = (((s[0] - 32) & 63) * 4 + 5) // 3
             data = binascii.a2b_uu(s[:nbytes])
         out_file.write(data)
-        s = in_file.readline()
+        s = in_file.readline(5_000_000)
 
     return out_file.getvalue()
 
