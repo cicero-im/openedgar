@@ -241,7 +241,7 @@ def get_company(cik: Union[int, str]):
     company_url = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={0}".format(cik)
 
     # Retrieve buffer
-    remote_buffer = requests.get(company_url).content
+    remote_buffer = requests.get(company_url, timeout=60).content
 
     # Parse buffer to HTML
     html_doc = lxml.html.fromstring(remote_buffer)
@@ -308,7 +308,7 @@ def get_cfia_index():
     logger.info("Retrieving CFIA 2006 index values")
 
     # Retrieve page and parse to HTML
-    remote_buffer = requests.get("https://www.sec.gov/divisions/corpfin/organization/cfia.shtml").content
+    remote_buffer = requests.get("https://www.sec.gov/divisions/corpfin/organization/cfia.shtml", timeout=60).content
     html_doc = lxml.html.fromstring(remote_buffer)
 
     # Get index values
@@ -329,7 +329,7 @@ def get_cfia_table(index: str):
 
     # Get remote buffer and parse to HTML
     cfia_url = "https://www.sec.gov/divisions/corpfin/organization/cfia-{0}.htm".format(index)
-    remote_buffer = requests.get(cfia_url).content
+    remote_buffer = requests.get(cfia_url, timeout=60).content
     html_doc = lxml.html.fromstring(remote_buffer)
 
     # Parse table into list of tuples
